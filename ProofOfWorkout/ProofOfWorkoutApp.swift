@@ -11,7 +11,7 @@ struct ProofOfWorkoutApp: App {
         WindowGroup {
             Group {
                 if let model {
-                    HomeView().environment(model)
+                    home.environment(model)
                 } else if let failure {
                     ContentUnavailableView(
                         "Can't open history", systemImage: "externaldrive.badge.exclamationmark",
@@ -29,6 +29,13 @@ struct ProofOfWorkoutApp: App {
                 }
             }
         }
+    }
+
+    private var home: HomeView {
+        #if DEBUG
+        if model?.isDemo == true { return HomeView(path: Demo.openMetrics) }
+        #endif
+        return HomeView()
     }
 
     private func open() async {

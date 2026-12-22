@@ -5,9 +5,12 @@ struct HomeView: View {
     @Environment(AppModel.self) private var model
     @State private var showsSettings = false
     @State private var today: [Metric: String] = [:]
+    @State private var path: [Metric]
+
+    init(path: [Metric] = []) { _path = State(initialValue: path) }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             List {
                 if model.setup != .done { SetupSection() }
                 statusSection

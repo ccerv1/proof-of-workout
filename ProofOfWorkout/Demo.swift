@@ -5,6 +5,11 @@ import RingCore
 /// Synthetic data for the simulator, which has no Bluetooth. Launch with `-demo`.
 /// Lives in memory only and never touches real history.
 enum Demo {
+    /// `-metric 1` opens that metric's charts right away, for screenshots.
+    static var openMetrics: [Metric] {
+        Metric(rawValue: UserDefaults.standard.integer(forKey: "metric")).map { [$0] } ?? []
+    }
+
     static func store() async throws -> HistoryStore {
         let store = try HistoryStore(path: ":memory:")
         var random = SplitMix(state: 7)

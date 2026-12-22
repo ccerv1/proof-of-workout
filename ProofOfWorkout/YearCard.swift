@@ -15,6 +15,13 @@ struct YearCard: View {
         let metric: Metric, year: Int, revision: Int
     }
 
+    /// A calendar made from an identifier has no locale and would say "M09".
+    private static let monthNames: [String] = {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.locale = .current
+        return calendar.shortStandaloneMonthSymbols
+    }()
+
     private let cell: CGFloat = 14
     private let gap: CGFloat = 3
     private var step: CGFloat { cell + gap }
@@ -75,7 +82,7 @@ struct YearCard: View {
                 VStack(alignment: .leading, spacing: 4) {
                     ZStack(alignment: .topLeading) {
                         ForEach(Array(grid.monthColumns.enumerated()), id: \.offset) { month, column in
-                            Text(Calendar(identifier: .gregorian).shortStandaloneMonthSymbols[month])
+                            Text(Self.monthNames[month])
                                 .fixedSize()
                                 .offset(x: CGFloat(column) * step)
                         }
@@ -144,8 +151,8 @@ struct YearCard: View {
         }
         let met = values.filter { $0 >= goal }.count
         guard grid.year == thisYear,
-              let today = grid.cells.last(where: { $0.date <= .now })?.day else { return "Goal met on \(met) days" }
-        return "Goal met on \(met) days · \(grid.currentStreak(goal: goal, today: today))-day streak"
+              let today = grid.cells.last(where: { $0.date <= .now })?.day else { return "\(met) goal days" }
+        return "\(met) goal days · streak \(grid.currentStreak(goal: goal, today: today))"
     }
 
     private var legend: some View {

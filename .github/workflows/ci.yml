@@ -30,6 +30,11 @@ jobs:
             sleep 15
             xcrun simctl io "$device" screenshot "$mode.png"
           done
+          for metric in 1 2; do
+            xcrun simctl launch --terminate-running-process "$device" com.ccerv1.ProofOfWorkout -demo -metric $metric
+            sleep 8
+            xcrun simctl io "$device" screenshot "metric-$metric.png"
+          done
           # Fails if the app has crashed since launch.
           xcrun simctl spawn "$device" launchctl list | grep com.ccerv1.ProofOfWorkout
       - uses: actions/upload-artifact@v4
