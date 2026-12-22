@@ -12,6 +12,13 @@ public struct TimedValue: Equatable, Sendable, Identifiable {
     public let low: Double
     public let high: Double
     public var id: Date { date }
+
+    public init(date: Date, value: Double, low: Double, high: Double) {
+        self.date = date
+        self.value = value
+        self.low = low
+        self.high = high
+    }
 }
 
 /// All history, in one local SQLite file.
